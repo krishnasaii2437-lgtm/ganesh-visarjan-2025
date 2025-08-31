@@ -1,0 +1,211 @@
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'df02e067f45ab3c6d6a3902b94a62554',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/df02e067f45ab3c6d6a3902b94a62554/invoke.js"></script>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Ganesh Visarjan Greetings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #fff8e1;
+      margin: 0;
+      padding: 20px;
+    }
+    img {
+      width: 300px;
+      height: auto;
+      margin: 20px auto;
+    }
+    h1 {
+      color: #d32f2f;
+      font-size: 28px;
+    }
+    h2 {
+      color: #444;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 15px;
+      color: #333;
+      margin: 10px auto 20px;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+    .box {
+      margin: 20px auto;
+      padding: 20px;
+      border: 2px dashed #d32f2f;
+      border-radius: 10px;
+      max-width: 400px;
+      background: #fff;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 80%;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+    .whatsapp-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .whatsapp-btn:hover {
+      background: #1ebe5c;
+    }
+    .message {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #2e7d32;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <h1>🙏 गणेश विसर्जन 🙏</h1>
+  <img src="ganesha2.gif" alt="Ganesh Ji">
+  <p>गणपति बप्पा मोरया! मंगलमूर्ति मोरया!<br>
+     विसर्जन के इस पावन अवसर पर, सभी के जीवन में सुख, शांति और समृद्धि आए।</p>
+
+  <!-- Input Section -->
+  <div id="formSection" class="box">
+    <h2>अपना नाम लिखें / Enter Your Name</h2>
+    <input type="text" id="senderName" placeholder="आपका नाम / Your name">
+    <br>
+    <a id="whatsappShare" class="whatsapp-btn" href="#" target="_blank">
+      📩 WhatsApp पर शेयर करें
+    </a>
+  </div>
+
+  <!-- Message Section -->
+  <div id="messageSection" class="box" style="display:none;">
+    <div id="showName" class="message"></div>
+    <div id="festivalMsg" class="message"></div>
+  </div>
+
+  <canvas id="fireworks"></canvas>
+
+  <script>
+    const nameInput = document.getElementById("senderName");
+    const whatsappBtn = document.getElementById("whatsappShare");
+
+    whatsappBtn.addEventListener("click", function (event) {
+      const name = nameInput.value.trim();
+      if (!name) {
+        alert("कृपया अपना नाम लिखें / Please enter your name");
+        event.preventDefault();
+        return;
+      }
+
+      // Create unique link
+      const url = window.location.origin + window.location.pathname + "?sender=" + encodeURIComponent(name);
+      const msg = `🎉 गणेश विसर्जन एवं दीपावली की हार्दिक शुभकामनाएँ 🙏\n${name} की ओर से 🌟\n\n👉 ${url}`;
+
+      whatsappBtn.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    });
+
+    // If opened with ?sender=Name
+    const params = new URLSearchParams(window.location.search);
+    const sender = params.get("sender");
+    if (sender) {
+      document.getElementById("formSection").style.display = "none";
+      document.getElementById("messageSection").style.display = "block";
+      document.getElementById("showName").innerText = "शुभकामनाएँ: " + sender;
+      document.getElementById("festivalMsg").innerText = "✨ दीपावली एवं गणेश विसर्जन की हार्दिक शुभकामनाएँ ✨";
+      startFireworks();
+    }
+
+    // Fireworks
+    function startFireworks() {
+      const canvas = document.getElementById("fireworks");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let particles = [];
+      function random(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+      function createFirework() {
+        let x = random(0, canvas.width);
+        let y = random(0, canvas.height / 2);
+        let count = random(50, 100);
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: x,
+            y: y,
+            vx: random(-3, 3),
+            vy: random(-3, 3),
+            alpha: 1,
+            size: random(2, 4),
+            color: `hsl(${random(0, 360)},100%,50%)`
+          });
+        }
+      }
+      function render() {
+        ctx.fillStyle = "rgba(0,0,0,0.2)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= 0.01;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+          } else {
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+        requestAnimationFrame(render);
+      }
+      setInterval(createFirework, 1000);
+      render();
+    }
+  </script>
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'fd3cf3136497e70196ca969a103b02ee',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/fd3cf3136497e70196ca969a103b02ee/invoke.js"></script>
